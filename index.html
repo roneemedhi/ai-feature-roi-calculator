@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Feature ROI Calculator — Payback, ROI &amp; Break-even in 60 Seconds</title>
+<meta name="description" content="Free AI feature ROI calculator: estimate monthly benefit, net return, payback period and Year-1 ROI before you build. Unlock the full sensitivity model, break-even analysis and CSV export for ₹499.">
+<link rel="canonical" href="https://roi.productbyronee.me/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Feature ROI Calculator">
+<meta property="og:description" content="Should you build that AI feature? Estimate ROI and payback in 60 seconds — free.">
+<meta property="og:url" content="https://roi.productbyronee.me/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b1020">
+<script>try{var t=localStorage.getItem('roi-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light'}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Feature ROI Calculator","url":"https://roi.productbyronee.me/","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":[{"@type":"Offer","price":"0","priceCurrency":"INR","description":"Free basic ROI and payback estimate"},{"@type":"Offer","price":"499","priceCurrency":"INR","description":"Full model: sensitivity, break-even, projection and CSV export"}]}</script>
+<style>
+:root{--bg:#0b1020;--panel:#131a30;--panel2:#0f1528;--text:#eef1ff;--muted:#a7b0cc;--line:#263154;--accent:#7c6cff;--accent2:#2dd4bf;--good:#34d399;--warn:#fbbf24;--bad:#fb7185;--input:#0b1020;--shadow:0 18px 50px rgba(0,0,0,.35)}
+html[data-theme="light"]{--bg:#f5f7ff;--panel:#fff;--panel2:#eef1ff;--text:#141a33;--muted:#55608a;--line:#d8def5;--accent:#5b4bdb;--accent2:#0d9488;--good:#059669;--warn:#b45309;--bad:#e11d48;--input:#fff;--shadow:0 18px 50px rgba(40,50,120,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(124,108,255,.28),transparent 60%),radial-gradient(700px 420px at -10% 10%,rgba(45,212,191,.16),transparent 60%),var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--accent2)} .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px}
+.brand{font-weight:800;letter-spacing:-.02em}.brand span{color:var(--accent2)}
+button,.btn{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 16px;text-decoration:none;display:inline-block;font-weight:650}
+.btn.primary{background:linear-gradient(135deg,var(--accent),#4f46e5);color:#fff;border:0}
+.btn.teal{background:var(--accent2);color:#04211c;border:0}
+.hero{padding:34px 0 26px;max-width:820px}.eyebrow{color:var(--accent2);font-weight:750;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem}
+h1{font-size:clamp(2.1rem,5.4vw,3.7rem);line-height:1.04;letter-spacing:-.035em;margin:.35em 0}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.025em;margin:0 0 10px}h3{margin:0 0 8px}
+.lede{color:var(--muted);font-size:1.13rem;max-width:680px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+label{display:block;font-weight:650;font-size:.92rem;margin:16px 0 6px}label:first-of-type{margin-top:0}
+.hint{color:var(--muted);font-weight:400;font-size:.83rem;display:block;margin-top:2px}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--text);font:inherit}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.verdict{border-radius:16px;padding:18px;background:var(--panel2);border:1px solid var(--line);margin-bottom:18px}
+.verdict strong{font-size:1.35rem}.verdict p{margin:6px 0 0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat small{color:var(--muted);display:block}.stat b{font-size:1.28rem;letter-spacing:-.02em}
+.pos{color:var(--good)}.neg{color:var(--bad)}.mid{color:var(--warn)}
+.note{color:var(--muted);font-size:.88rem}
+section{padding:34px 0}.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.price{font-size:2.2rem;font-weight:850;letter-spacing:-.03em}.price small{font-size:.95rem;color:var(--muted);font-weight:600}
+ul{padding-left:20px;color:var(--muted)}li{margin:6px 0}
+.locked{position:relative;overflow:hidden}
+.blur{filter:blur(7px);opacity:.55;pointer-events:none;user-select:none}
+.lockbox{text-align:center;padding:10px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0;background:var(--panel)}
+summary{cursor:pointer;font-weight:700}details p{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:.9rem}
+svg{width:100%;height:auto;display:block}
+.hidden{display:none!important}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.unlock{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:14px}
+@media(max-width:860px){.grid,.cards3{grid-template-columns:1fr}.two,.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.two,.stats{grid-template-columns:1fr}.unlock{grid-template-columns:1fr}.card{padding:18px}}
+@media print{header .row,.hero .row,#pricing,#faq,footer .row{display:none!important}body{background:#fff;color:#111}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">AI Feature <span>ROI Calculator</span></div>
+  <div class="row"><a href="#pricing">Pricing</a><a href="#policies">Policies</a>
+  <button id="themeBtn" type="button" aria-label="Toggle dark or light theme">◐ Theme</button></div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Build it, pilot it — or kill it?</div>
+  <h1>Should you build that AI feature?</h1>
+  <p class="lede">Get a defensible first-pass ROI and payback estimate in about 60 seconds. Free basic result below; unlock the full sensitivity model, break-even analysis, 12-month projection and CSV export for a one-time ₹499.</p>
+  <div class="row"><a class="btn primary" href="#calculator">Calculate free →</a><a class="btn" href="#pricing">See full model · ₹499</a></div>
+  <p class="note">No sign-up. Your inputs stay in your browser — nothing is uploaded.</p>
+</div>
+
+<main id="calculator" class="grid">
+  <form class="card" id="calcForm" aria-label="ROI inputs">
+    <h2>Your assumptions</h2>
+    <label for="feature">Feature name</label>
+    <input id="feature" type="text" value="AI support copilot" maxlength="80">
+    <div class="two">
+      <div><label for="currency">Currency</label>
+        <select id="currency"><option value="INR" selected>₹ INR</option><option value="USD">$ USD</option><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option></select></div>
+      <div><label for="horizon">Horizon</label>
+        <select id="horizon"><option value="12" selected>12 months</option><option value="24">24 months</option><option value="36">36 months</option></select></div>
+    </div>
+    <div class="two">
+      <div><label for="users">Monthly active users<span class="hint">People who could use it</span></label>
+        <input id="users" type="number" min="0" step="any" value="2000" inputmode="decimal"></div>
+      <div><label for="adoption">Expected adoption %<span class="hint">Share who actually use it monthly</span></label>
+        <input id="adoption" type="number" min="0" max="100" step="any" value="25" inputmode="decimal"></div>
+    </div>
+    <div class="two">
+      <div><label for="hours">Hours saved / adopter / month</label>
+        <input id="hours" type="number" min="0" step="any" value="1" inputmode="decimal"></div>
+      <div><label for="hourly">Loaded cost per hour<span class="hint">Salary + overheads, in chosen currency</span></label>
+        <input id="hourly" type="number" min="0" step="any" value="600" inputmode="decimal"></div>
+    </div>
+    <label for="uplift">Extra revenue / adopter / month <span class="hint">Optional — set 0 if this is purely a cost-saving feature. Use margin, not gross revenue, if you can.</span></label>
+    <input id="uplift" type="number" min="0" step="any" value="100" inputmode="decimal">
+    <div class="two">
+      <div><label for="build">One-time build cost<span class="hint">Engineering, design, QA, launch</span></label>
+        <input id="build" type="number" min="0" step="any" value="600000" inputmode="decimal"></div>
+      <div><label for="aiCost">Monthly AI + infra cost<span class="hint">Model API, hosting, tools</span></label>
+        <input id="aiCost" type="number" min="0" step="any" value="45000" inputmode="decimal"></div>
+    </div>
+    <div class="two">
+      <div><label for="maint">Monthly maintenance cost<span class="hint">Support, tuning, monitoring</span></label>
+        <input id="maint" type="number" min="0" step="any" value="25000" inputmode="decimal"></div>
+      <div><label for="confidence">Benefit confidence %<span class="hint">Haircut for optimism. 80% is a sane start.</span></label>
+        <input id="confidence" type="number" min="0" max="100" step="any" value="80" inputmode="decimal"></div>
+    </div>
+    <p class="note">Tip: if payback only works at 100% confidence and heroic adoption, you don't have a business case — you have a hope. Pilot first.</p>
+  </form>
+
+  <div class="card" aria-live="polite">
+    <h2>Free basic result</h2>
+    <div class="verdict"><strong id="verdictTitle">—</strong><p id="verdictText">—</p></div>
+    <div class="stats">
+      <div class="stat"><small>Monthly adopters</small><b id="sAdopters">—</b></div>
+      <div class="stat"><small>Monthly benefit (confidence-adjusted)</small><b id="sBenefit">—</b></div>
+      <div class="stat"><small>Monthly running cost</small><b id="sRunCost">—</b></div>
+      <div class="stat"><small>Monthly net</small><b id="sNet">—</b></div>
+      <div class="stat"><small>Payback period</small><b id="sPayback">—</b></div>
+      <div class="stat"><small>Year-1 ROI</small><b id="sRoi">—</b></div>
+      <div class="stat"><small id="sHorizonLabel">12-month net (after build cost)</small><b id="sHorizonNet">—</b></div>
+      <div class="stat"><small>Benefit : cost (Year 1)</small><b id="sRatio">—</b></div>
+    </div>
+    <h3 style="margin-top:20px">Cumulative cash flow</h3>
+    <div id="chart" role="img" aria-label="Bar chart of cumulative cash flow by month"></div>
+    <p class="note">Month 0 is the one-time build cost. Bars turn positive once the feature has paid for itself. Estimates only — see disclaimer below.</p>
+  </div>
+</main>
+
+<section id="full-model">
+  <h2>Full model <span class="note">(paid)</span></h2>
+  <div class="card locked">
+    <div id="lockedPreview">
+      <div class="blur" aria-hidden="true">
+        <h3>Sensitivity: what if adoption disappoints?</h3>
+        <table><tr><th>Scenario</th><th>Monthly net</th><th>Payback</th><th>Year-1 ROI</th></tr>
+        <tr><td>Adoption −50%</td><td>•••</td><td>•••</td><td>•••</td></tr>
+        <tr><td>Base case</td><td>•••</td><td>•••</td><td>•••</td></tr>
+        <tr><td>Adoption +50%</td><td>•••</td><td>•••</td><td>•••</td></tr></table>
+        <p>Break-even adoption ••• · 12-month projection ••• · CSV export •••</p>
+      </div>
+      <div class="lockbox">
+        <h3>🔒 Unlock sensitivity, break-even, projection &amp; export</h3>
+        <p class="note">One-time ₹499. Pay the exact amount with the note below, then enter the activation code you receive after payment verification.</p>
+        <p><a class="btn teal" href="https://razorpay.me/@roneemedhilabs" target="_blank" rel="noopener">Pay ₹499 on Razorpay →</a></p>
+        <p class="note">Amount: <strong>₹499 exactly</strong> · Payment note: <strong>“AI ROI Calculator – Full Model – your email”</strong><br>
+        After paying, share your Razorpay payment reference and email via <a href="https://productbyronee.me" target="_blank" rel="noopener">productbyronee.me</a>. Activation code is issued after verification — payment alone does not auto-unlock this page.</p>
+        <form class="unlock" id="unlockForm">
+          <input id="unlockCode" type="text" placeholder="Activation code (e.g. ROI-…)" autocomplete="off" aria-label="Activation code">
+          <button class="btn primary" type="submit">Unlock</button>
+        </form>
+        <p class="note" id="unlockMsg" role="status"></p>
+      </div>
+    </div>
+    <div id="unlocked" class="hidden">
+      <div class="row" style="justify-content:space-between"><h3>✅ Full model unlocked</h3>
+        <div class="row"><button id="csvBtn" type="button">⬇ Export CSV</button>
+        <button id="copyBtn" type="button">Copy board summary</button>
+        <button id="printBtn" type="button">Print / PDF</button></div></div>
+      <p class="note" id="copyMsg" role="status"></p>
+      <h3 style="margin-top:18px">Break-even</h3>
+      <div class="stats">
+        <div class="stat"><small>Break-even adopters / month</small><b id="beAdopters">—</b></div>
+        <div class="stat"><small>Break-even adoption</small><b id="beAdoption">—</b></div>
+        <div class="stat"><small>Value per adopter / month</small><b id="beValue">—</b></div>
+        <div class="stat"><small>Max build cost for 12-mo payback</small><b id="beBuild">—</b></div>
+      </div>
+      <h3 style="margin-top:22px">Sensitivity analysis</h3>
+      <div class="scroll"><table id="sensTable"><thead><tr><th>Scenario</th><th>Adopters</th><th>Monthly net</th><th>Payback</th><th>Year-1 ROI</th></tr></thead><tbody></tbody></table></div>
+      <h3 style="margin-top:22px">12-month projection</h3>
+      <div class="scroll"><table id="projTable"><thead><tr><th>Month</th><th>Benefit</th><th>Running cost</th><th>Net</th><th>Cumulative</th></tr></thead><tbody></tbody></table></div>
+      <p class="note">Projection assumes flat adoption and costs from month 1. Ramp adoption in your own model if launch is phased.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <h2>Pricing</h2>
+  <div class="cards3">
+    <div class="card"><h3>Free basic</h3><div class="price">₹0</div>
+      <ul><li>Monthly benefit, net &amp; running cost</li><li>Payback period &amp; Year-1 ROI</li><li>Cumulative cash-flow chart</li><li>Build / pilot / reconsider verdict</li><li>No sign-up, inputs stay in browser</li></ul>
+      <a class="btn" href="#calculator">Use free calculator</a></div>
+    <div class="card"><h3>Full model</h3><div class="price">₹499 <small>one-time</small></div>
+      <ul><li>Everything in Free</li><li>Sensitivity: adoption &amp; cost shocks</li><li>Break-even adopters &amp; adoption %</li><li>12-month projection table</li><li>CSV export + copyable board summary</li><li>Print / save as PDF</li></ul>
+      <a class="btn teal" href="https://razorpay.me/@roneemedhilabs" target="_blank" rel="noopener">Pay ₹499 on Razorpay →</a>
+      <p class="note">Pay <strong>₹499 exactly</strong> with note <strong>“AI ROI Calculator – Full Model – your email”</strong>. Activation after payment verification.</p></div>
+    <div class="card"><h3>How activation works</h3>
+      <ul><li>1. Pay ₹499 via the Razorpay link.</li><li>2. Share payment reference + email via productbyronee.me.</li><li>3. Payment is verified manually.</li><li>4. You receive an activation code.</li><li>5. Enter it above — full model unlocks on this device.</li></ul>
+      <p class="note">Keep your payment reference safe; it is how your payment is matched.</p></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>FAQ</h2>
+  <details><summary>How is ROI calculated?</summary><p>Monthly benefit = adopters × (hours saved × loaded hourly cost + revenue uplift) × confidence %. Monthly net = benefit − (AI/infra + maintenance). Payback = build cost ÷ monthly net. Year-1 ROI = (12 × monthly benefit − build cost − 12 × running cost) ÷ (build cost + 12 × running cost).</p></details>
+  <details><summary>Why the confidence haircut?</summary><p>AI business cases systematically overstate adoption and time saved. Discounting benefits forces the case to survive contact with reality. Try 50% — if it still pays back, it's robust.</p></details>
+  <details><summary>Does paying unlock automatically?</summary><p>No. This is a lightweight static tool with manual verification: pay ₹499 exactly with the stated note, share your payment reference, and you receive an activation code after verification.</p></details>
+  <details><summary>Are my numbers uploaded anywhere?</summary><p>No. All calculation happens locally in your browser. Only your theme choice and unlock status are stored on your device.</p></details>
+</section>
+
+<section id="policies">
+  <h2>Policies &amp; disclaimer</h2>
+  <div class="cards3">
+    <div class="card"><h3>Privacy</h3><p class="note">Inputs are processed locally in your browser and are not sent to a server. Theme and unlock status are stored in your browser's local storage only. Payment is handled by Razorpay under its own privacy policy; this page never sees your card or bank details. If you contact us with a payment reference and email, they are used only to verify payment and issue your activation code.</p></div>
+    <div class="card"><h3>Terms &amp; refunds</h3><p class="note">₹499 buys one activation code for the full model on this tool, for your own business use. Codes must not be resold or shared publicly and may be rotated if abused. If you paid but no code is issued after verification, or you paid twice by mistake, contact us via productbyronee.me with the payment reference for a refund review. Once a code has been issued and used, the digital product is generally non-refundable, except where required by law.</p></div>
+    <div class="card"><h3>Estimates disclaimer</h3><p class="note">This calculator produces estimates from assumptions you enter. It is not financial, investment or accounting advice, and it does not guarantee adoption, savings, revenue, ROI or payback. Validate with a pilot, real usage data and your finance team before committing significant spend.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>AI Feature ROI Calculator · roi.productbyronee.me · Built by Ronee Medhi — <a href="https://productbyronee.me" target="_blank" rel="noopener">productbyronee.me</a></p>
+  <p>Estimates only. No guarantee of returns. Payments via Razorpay; activation after verification.</p>
+</footer>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const UNLOCK_HASH="77978c182979d18c4e7622ec2d92a6bd08af81190bc29b799d604260aa07c3c4";
+let unlocked=false;try{unlocked=localStorage.getItem("roi-unlocked")==="1"}catch(e){}
+
+function num(id){const v=parseFloat($(id).value);return Number.isFinite(v)?Math.max(0,v):0}
+function inputs(){return{feature:$("feature").value.trim()||"AI feature",currency:$("currency").value,
+ users:num("users"),adoption:Math.min(100,num("adoption")),hours:num("hours"),hourly:num("hourly"),
+ uplift:num("uplift"),build:num("build"),aiCost:num("aiCost"),maint:num("maint"),
+ confidence:Math.min(100,num("confidence")),horizon:parseInt($("horizon").value,10)||12}}
+
+function compute(i){
+ const adopters=i.users*i.adoption/100;
+ const valuePerAdopter=(i.hours*i.hourly+i.uplift)*i.confidence/100;
+ const benefit=adopters*valuePerAdopter;
+ const runCost=i.aiCost+i.maint;
+ const net=benefit-runCost;
+ const payback=net>0?(i.build===0?0:i.build/net):Infinity;
+ const year1Cost=i.build+12*runCost, year1Benefit=12*benefit;
+ const roi=year1Cost>0?(year1Benefit-year1Cost)/year1Cost:(year1Benefit>0?Infinity:0);
+ const ratio=year1Cost>0?year1Benefit/year1Cost:(year1Benefit>0?Infinity:0);
+ const horizonNet=i.horizon*net-i.build;
+ const beAdopters=valuePerAdopter>0?runCost/valuePerAdopter:Infinity;
+ const beAdoption=i.users>0?beAdopters/i.users*100:Infinity;
+ const maxBuild12=Math.max(0,12*net);
+ const cumulative=[];for(let m=0;m<=i.horizon;m++)cumulative.push(m*net-i.build);
+ return{adopters,valuePerAdopter,benefit,runCost,net,payback,roi,ratio,horizonNet,beAdopters,beAdoption,maxBuild12,cumulative};
+}
+function fmt(v,cur){if(!Number.isFinite(v))return"—";
+ try{return new Intl.NumberFormat(cur==="INR"?"en-IN":"en-US",{style:"currency",currency:cur,maximumFractionDigits:0}).format(v)}
+ catch(e){return Math.round(v).toLocaleString()}}
+function fmtNum(v){return Number.isFinite(v)?Math.round(v).toLocaleString("en-IN"):"—"}
+function fmtPayback(p){if(!Number.isFinite(p))return"Never (net ≤ 0)";if(p===0)return"Immediate";
+ if(p<1)return"≈ "+Math.max(1,Math.round(p*30))+" days";return p.toFixed(1)+" months"}
+function fmtPct(v){return Number.isFinite(v)?(v*100).toFixed(0)+"%":"—"}
+function cls(el,v){el.className=v>0?"pos":(v<0?"neg":"mid")}
+
+function chart(cum,cur){
+ const w=520,h=190,pad=8,n=cum.length,bw=(w-pad*2)/n;
+ const max=Math.max(...cum,0),min=Math.min(...cum,0),range=(max-min)||1;
+ const y=v=>10+(max-v)/range*(h-34), zeroY=y(0);
+ let bars="";
+ cum.forEach((v,m)=>{const bh=Math.max(2,Math.abs(y(v)-zeroY));
+  bars+='<rect x="'+(pad+m*bw+2)+'" y="'+Math.min(y(v),zeroY)+'" width="'+(bw-4)+'" height="'+bh+'" rx="3" fill="'+(v>=0?"var(--good)":"var(--bad)")+'"><title>Month '+m+": "+fmt(v,cur)+"</title></rect>"});
+ $("chart").innerHTML='<svg viewBox="0 0 '+w+" "+h+'" aria-hidden="true"><line x1="'+pad+'" x2="'+(w-pad)+'" y1="'+zeroY+'" y2="'+zeroY+'" stroke="var(--muted)" stroke-dasharray="4 4"/>'+bars+
+ '<text x="'+pad+'" y="'+(h-4)+'" fill="var(--muted)" font-size="11">Month 0</text><text x="'+(w-pad-52)+'" y="'+(h-4)+'" fill="var(--muted)" font-size="11">Month '+(n-1)+"</text></svg>";
+}
+
+function render(){
+ const i=inputs(),r=compute(i),cur=i.currency;
+ $("sAdopters").textContent=fmtNum(r.adopters);
+ $("sBenefit").textContent=fmt(r.benefit,cur);
+ $("sRunCost").textContent=fmt(r.runCost,cur);
+ $("sNet").textContent=fmt(r.net,cur);cls($("sNet"),r.net);
+ $("sPayback").textContent=fmtPayback(r.payback);cls($("sPayback"),Number.isFinite(r.payback)&&r.payback<=12?1:-1);
+ $("sRoi").textContent=fmtPct(r.roi);cls($("sRoi"),r.roi);
+ $("sHorizonLabel").textContent=i.horizon+"-month net (after build cost)";
+ $("sHorizonNet").textContent=fmt(r.horizonNet,cur);cls($("sHorizonNet"),r.horizonNet);
+ $("sRatio").textContent=Number.isFinite(r.ratio)?r.ratio.toFixed(2)+"×":"—";
+ let t,x;
+ if(r.net<=0){t="🛑 Reconsider — it loses money monthly";x=i.feature+" does not cover its running costs on these assumptions. Cut scope, raise adoption/value, or don't build it."}
+ else if(r.payback<=6&&r.roi>=0.5){t="✅ Build — strong case";x=i.feature+" pays back in "+fmtPayback(r.payback)+" with Year-1 ROI of "+fmtPct(r.roi)+". Still pilot to validate adoption before full rollout."}
+ else if(r.payback<=12){t="🧪 Pilot first — plausible case";x="Payback in "+fmtPayback(r.payback)+". Run a small pilot to prove adoption and time saved, then re-run this with real numbers."}
+ else{t="⚠️ Weak case — payback beyond a year";x="Payback takes "+fmtPayback(r.payback)+". Reduce build cost, phase the scope, or find a higher-value use case first."}
+ $("verdictTitle").textContent=t;$("verdictText").textContent=x;
+ chart(r.cumulative,cur);
+ if(unlocked)renderFull(i,r);
+ return{i,r};
+}
+function renderFull(i,r){
+ const cur=i.currency;
+ $("beAdopters").textContent=fmtNum(r.beAdopters);
+ $("beAdoption").textContent=Number.isFinite(r.beAdoption)?r.beAdoption.toFixed(1)+"%":"—";
+ $("beValue").textContent=fmt(r.valuePerAdopter,cur);
+ $("beBuild").textContent=fmt(r.maxBuild12,cur);
+ const scenarios=[["Adoption −50%",{adoption:i.adoption*0.5}],["Adoption −25%",{adoption:i.adoption*0.75}],
+  ["Base case",{}],["Adoption +25%",{adoption:Math.min(100,i.adoption*1.25)}],
+  ["Adoption +50%",{adoption:Math.min(100,i.adoption*1.5)}],
+  ["Running costs +50%",{aiCost:i.aiCost*1.5,maint:i.maint*1.5}],
+  ["Build cost +50%",{build:i.build*1.5}],["Confidence 50%",{confidence:50}]];
+ $("sensTable").querySelector("tbody").innerHTML=scenarios.map(([name,over])=>{
+  const s=compute({...i,...over});
+  return "<tr><td>"+name+"</td><td>"+fmtNum(s.adopters)+"</td><td>"+fmt(s.net,cur)+"</td><td>"+fmtPayback(s.payback)+"</td><td>"+fmtPct(s.roi)+"</td></tr>"}).join("");
+ let cum=-i.build,rows="<tr><td>0 (build)</td><td>—</td><td>—</td><td>"+fmt(-i.build,cur)+"</td><td>"+fmt(cum,cur)+"</td></tr>";
+ for(let m=1;m<=12;m++){cum+=r.net;rows+="<tr><td>"+m+"</td><td>"+fmt(r.benefit,cur)+"</td><td>"+fmt(r.runCost,cur)+"</td><td>"+fmt(r.net,cur)+"</td><td>"+fmt(cum,cur)+"</td></tr>"}
+ $("projTable").querySelector("tbody").innerHTML=rows;
+}
+function showUnlocked(){$("lockedPreview").classList.add("hidden");$("unlocked").classList.remove("hidden");render()}
+async function sha256(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
+ return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+$("unlockForm").addEventListener("submit",async e=>{e.preventDefault();
+ const code=$("unlockCode").value.trim().toUpperCase();
+ if(!code){$("unlockMsg").textContent="Enter your activation code.";return}
+ try{if(await sha256(code)===UNLOCK_HASH){unlocked=true;try{localStorage.setItem("roi-unlocked","1")}catch(err){}
+   showUnlocked()}else $("unlockMsg").textContent="That code doesn't match. Check it, or contact us with your payment reference if you have paid ₹499."}
+ catch(err){$("unlockMsg").textContent="Unlock needs a secure (https) page. Please open roi.productbyronee.me."}});
+$("csvBtn").addEventListener("click",()=>{if(!unlocked)return;const{i,r}=render();
+ const rows=[["AI Feature ROI Calculator — full model"],["Feature",i.feature],["Currency",i.currency],
+ ["Monthly active users",i.users],["Adoption %",i.adoption],["Adopters",Math.round(r.adopters)],
+ ["Hours saved/adopter/month",i.hours],["Loaded hourly cost",i.hourly],["Revenue uplift/adopter/month",i.uplift],
+ ["Confidence %",i.confidence],["Build cost",i.build],["Monthly AI/infra",i.aiCost],["Monthly maintenance",i.maint],
+ ["Monthly benefit",Math.round(r.benefit)],["Monthly net",Math.round(r.net)],
+ ["Payback months",Number.isFinite(r.payback)?r.payback.toFixed(2):"never"],["Year-1 ROI %",Number.isFinite(r.roi)?(r.roi*100).toFixed(1):""],
+ ["Break-even adopters",Number.isFinite(r.beAdopters)?Math.round(r.beAdopters):""],
+ ["Break-even adoption %",Number.isFinite(r.beAdoption)?r.beAdoption.toFixed(1):""],[],
+ ["Month","Benefit","Running cost","Net","Cumulative"],[0,0,0,-i.build,-i.build]];
+ let cum=-i.build;for(let m=1;m<=12;m++){cum+=r.net;rows.push([m,Math.round(r.benefit),r.runCost,Math.round(r.net),Math.round(cum)])}
+ rows.push([],["Estimates only — not financial advice."]);
+ const csv=rows.map(row=>row.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+ a.download="ai-feature-roi-model.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
+$("copyBtn").addEventListener("click",async()=>{if(!unlocked)return;const{i,r}=render(),cur=i.currency;
+ const s=i.feature+": "+fmtNum(r.adopters)+" adopters/mo, benefit "+fmt(r.benefit,cur)+"/mo, net "+fmt(r.net,cur)+
+ "/mo, payback "+fmtPayback(r.payback)+", Year-1 ROI "+fmtPct(r.roi)+", break-even adoption "+
+ (Number.isFinite(r.beAdoption)?r.beAdoption.toFixed(1)+"%":"—")+". (Estimate from roi.productbyronee.me — validate with a pilot.)";
+ try{await navigator.clipboard.writeText(s);$("copyMsg").textContent="Board summary copied."}
+ catch(e){$("copyMsg").textContent=s}});
+$("printBtn").addEventListener("click",()=>window.print());
+$("themeBtn").addEventListener("click",()=>{const h=document.documentElement;
+ h.dataset.theme=h.dataset.theme==="dark"?"light":"dark";
+ try{localStorage.setItem("roi-theme",h.dataset.theme)}catch(e){}});
+$("calcForm").addEventListener("input",render);
+$("calcForm").addEventListener("submit",e=>e.preventDefault());
+if(unlocked)showUnlocked();else render();
+window.__roiCalc={compute,inputs,fmtPayback};
+</script>
+</body>
+</html>
