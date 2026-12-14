@@ -224,6 +224,7 @@ svg{width:100%;height:auto;display:block}
 </footer>
 </div>
 
+<script src="https://auth.productbyronee.me/admin-check.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -350,6 +351,9 @@ $("calcForm").addEventListener("input",render);
 $("calcForm").addEventListener("submit",e=>e.preventDefault());
 if(unlocked)showUnlocked();else render();
 window.__roiCalc={compute,inputs,fmtPayback};
+
+/* Admin access (shared auth): full access, no payment. */
+(function(){function adminUnlock(){unlocked=true;try{localStorage.setItem('roi-unlocked','1');}catch(e){}showUnlocked();}window.addEventListener('admin-unlocked',adminUnlock);if(window.__adminReady)window.__adminReady.then(function(a){if(a)adminUnlock();});})();
 </script>
 </body>
 </html>
