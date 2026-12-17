@@ -62,7 +62,27 @@ svg{width:100%;height:auto;display:block}
 @media(max-width:520px){.two,.stats{grid-template-columns:1fr}.unlock{grid-template-columns:1fr}.card{padding:18px}}
 @media print{header .row,.hero .row,#pricing,#faq,footer .row{display:none!important}body{background:#fff;color:#111}.card{box-shadow:none}}
 </style>
-</head>
+<style id="redesign-e">/* Batch E Ledger Aurora — original */
+ :root{--re-bg:#070d1f;--re-panel:#101a36;--re-ink:#eef4ff;--re-mut:#a9b8d8;--re-a:#39e6a3;--re-b:#8b7cff;--re-line:#26365f}
+ [data-theme="light"]{--re-bg:#eef6f1;--re-panel:#ffffff;--re-ink:#0b1c2c;--re-mut:#4c6070;--re-a:#047857;--re-b:#5b4bdb;--re-line:#c9ddd2}
+ body{background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--re-a) 22%,transparent),transparent 60%),linear-gradient(var(--re-line) 1px,transparent 1px),linear-gradient(90deg,var(--re-line) 1px,transparent 1px),var(--re-bg)!important;background-size:auto,44px 44px,44px 44px,auto!important;color:var(--re-ink)!important;font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif}
+ h1{font-size:clamp(2.4rem,7vw,4.6rem)!important;line-height:.98!important;letter-spacing:-.045em!important;max-width:11ch}
+ h2{letter-spacing:-.03em}.eyebrow{color:var(--re-a)!important;font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.18em}
+ .card,.stat{background:color-mix(in srgb,var(--re-panel) 92%,transparent)!important;border:1px solid var(--re-line)!important;border-radius:22px!important;box-shadow:0 18px 50px rgba(0,0,0,.18);transition:transform .25s,border-color .25s}
+ .card:hover{transform:translateY(-3px);border-color:var(--re-a)!important}
+ .btn{border-radius:999px!important;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px color-mix(in srgb,var(--re-a) 35%,transparent)}
+ .btn.primary,.btn.teal{background:linear-gradient(120deg,var(--re-a),var(--re-b))!important;color:#fff!important;border:0!important}
+ input,select,textarea{border-radius:12px!important}input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--re-a) 45%,transparent)!important;outline-offset:2px}
+ .stat b,.price{font-family:ui-monospace,SFMono-Regular,monospace;color:var(--re-a)}
+ 
+.re-art{margin:1.6rem 0;max-width:680px;color:var(--re-ink);animation:reIn .7s ease both}
+.re-art svg{width:100%;height:auto;display:block}
+.re-art figcaption{font-size:.86rem;color:var(--re-mut);margin-top:.45rem;font-style:italic}
+@keyframes reIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.re-art{margin:1.1rem 0}h1{max-width:none}}
+@media(prefers-reduced-motion:reduce){.re-art{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style></head>
 <body>
 <div class="wrap">
 <header>
@@ -73,7 +93,7 @@ svg{width:100%;height:auto;display:block}
 
 <div class="hero">
   <div class="eyebrow">Build it, pilot it — or kill it?</div>
-  <h1>Should you build that AI feature?</h1>
+  <h1>Should you build that AI feature?</h1><figure class="re-art" aria-hidden="true"><svg viewBox="0 0 640 300" role="img"><defs><linearGradient id="reG1" x1="0" x2="1"><stop offset="0" stop-color="#39e6a3"/><stop offset="1" stop-color="#8b7cff"/></linearGradient></defs><rect x="8" y="8" width="624" height="284" rx="28" fill="none" stroke="currentColor" opacity=".25"/><g stroke="currentColor" opacity=".18"><path d="M60 240H580M60 190H580M60 140H580M60 90H580"/></g><path d="M60 245 C180 240 240 210 330 150 S500 70 580 45" fill="none" stroke="url(#reG1)" stroke-width="10" stroke-linecap="round"/><path d="M60 120 H580" stroke="#ffb454" stroke-width="4" stroke-dasharray="10 10"/><circle cx="330" cy="150" r="16" fill="#ffb454"/><circle cx="330" cy="150" r="30" fill="none" stroke="#ffb454" stroke-width="3"/><g font-family="monospace" font-size="17" fill="currentColor"><text x="70" y="105">BREAK-EVEN</text><text x="455" y="275">PAYBACK →</text><text x="70" y="55">₹ benefit</text></g><g fill="url(#reG1)"><rect x="110" y="205" width="34" height="40" rx="8"/><rect x="170" y="185" width="34" height="60" rx="8" opacity=".75"/><rect x="470" y="105" width="34" height="140" rx="8" opacity=".55"/></g></svg><figcaption>Cost line meets benefit curve — the decision, visualised.</figcaption></figure>
   <p class="lede">Get a defensible first-pass ROI and payback estimate in about 60 seconds. Free basic result below; unlock the full sensitivity model, break-even analysis, 12-month projection and CSV export for a one-time ₹499.</p>
   <div class="row"><a class="btn primary" href="#calculator">Calculate free →</a><a class="btn" href="#pricing">See full model · ₹499</a></div>
   <p class="note">No sign-up. Your inputs stay in your browser — nothing is uploaded.</p>
@@ -224,7 +244,6 @@ svg{width:100%;height:auto;display:block}
 </footer>
 </div>
 
-<script src="https://auth.productbyronee.me/admin-check.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -351,9 +370,6 @@ $("calcForm").addEventListener("input",render);
 $("calcForm").addEventListener("submit",e=>e.preventDefault());
 if(unlocked)showUnlocked();else render();
 window.__roiCalc={compute,inputs,fmtPayback};
-
-/* Admin access (shared auth): full access, no payment. */
-(function(){function adminUnlock(){unlocked=true;try{localStorage.setItem('roi-unlocked','1');}catch(e){}showUnlocked();}window.addEventListener('admin-unlocked',adminUnlock);if(window.__adminReady)window.__adminReady.then(function(a){if(a)adminUnlock();});})();
 </script>
 </body>
 </html>
