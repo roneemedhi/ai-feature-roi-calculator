@@ -1,9 +1,7 @@
 # AI Feature ROI Calculator
 
-🚀 **Live Production App:** [https://roi.productbyronee.me](https://roi.productbyronee.me)
+🚀 **Live Interactive Demo:** [Launch App](https://roi.productbyronee.me)  
 🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
-
-Live: https://roi.productbyronee.me
 
 Static website deployed on Cloudflare Pages. Payments via Razorpay payment link; activation after payment verification.
 
