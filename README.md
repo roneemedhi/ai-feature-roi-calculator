@@ -7,6 +7,8 @@ AI features often get approved on a demo and a hunch. This calculator helps you 
 🚀 **Live Interactive Demo:** [Launch App](https://roi.productbyronee.me)  
 🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
+If this helps your work, a star helps other builders find it.
+
 ![AI Feature ROI Calculator home screen, Should you build that AI feature, with cost and benefit break-even chart](docs/preview-desktop.jpg)
 
 ## Who it is for
