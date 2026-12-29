@@ -11,6 +11,8 @@ If this helps your work, a star helps other builders find it.
 
 ![AI Feature ROI Calculator home screen, Should you build that AI feature, with cost and benefit break-even chart](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Who it is for
 
 Product managers, founders and finance partners deciding whether an AI feature is worth building, pricing or continuing.
