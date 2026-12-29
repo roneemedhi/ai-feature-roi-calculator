@@ -6,4 +6,7 @@ const readme = readFileSync("README.md","utf8");
 assert.ok(readme.includes("https://roi.productbyronee.me"), "README must link the individual live app URL");
 assert.ok(readme.includes("Full Executive Portfolio"), "README must keep portfolio separate");
 assert.ok(!readme.includes("roneemedhi" + "@gmail.com"), "no personal email in README");
+const html = readFileSync("index.html","utf8");
+assert.ok(html.includes('id="chartSummary"'), "chart must expose a plain-text summary element for screen readers");
+assert.ok(html.includes("Chart summary:"), "chart summary must label itself as a chart summary");
 console.log("ai-feature-roi-calculator smoke tests passed");

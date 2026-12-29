@@ -153,7 +153,8 @@ html{scroll-behavior:smooth}
       <div class="stat"><small>Benefit : cost (Year 1)</small><b id="sRatio">—</b></div>
     </div>
     <h3 style="margin-top:20px">Cumulative cash flow</h3>
-    <div id="chart" role="img" aria-label="Bar chart of cumulative cash flow by month"></div>
+    <div id="chart" role="img" aria-label="Bar chart of cumulative cash flow by month; plain-text summary below"></div>
+    <p class="note" id="chartSummary"></p>
     <p class="note">Month 0 is the one-time build cost. Bars turn positive once the feature has paid for itself. Estimates only — see disclaimer below.</p>
   </div>
 </main>
@@ -311,6 +312,14 @@ function render(){
  else{t="⚠️ Weak case — payback beyond a year";x="Payback takes "+fmtPayback(r.payback)+". Reduce build cost, phase the scope, or find a higher-value use case first."}
  $("verdictTitle").textContent=t;$("verdictText").textContent=x;
  chart(r.cumulative,cur);
+ let beMonth=null;
+ for(let m=1;m<r.cumulative.length;m++){if(r.cumulative[m]>=0&&r.cumulative[m-1]<0){beMonth=m;break}}
+ let summary;
+ const assum="based on "+fmtNum(r.adopters)+" adopters/month, monthly net "+fmt(r.net,cur)+" and a build cost of "+fmt(i.build,cur)+" over "+i.horizon+" months";
+ if(r.net<=0){summary="Chart summary: cumulative cash flow never turns positive on these assumptions — monthly net is "+fmt(r.net,cur)+" after "+fmtNum(r.adopters)+" adopters/month, so the feature does not break even."}
+ else if(beMonth===null){summary="Chart summary: cumulative cash flow does not reach break-even within "+i.horizon+" months on these assumptions ("+assum+")."}
+ else{summary="Chart summary: cumulative cash flow breaks even around month "+beMonth+" (payback "+fmtPayback(r.payback)+"), "+assum+"."}
+ $("chartSummary").textContent=summary;
  if(unlocked)renderFull(i,r);
  return{i,r};
 }
