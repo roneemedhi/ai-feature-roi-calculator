@@ -31,6 +31,10 @@ Product managers, founders and finance partners deciding whether an AI feature i
 2. Add the value you expect it to create, in revenue, time saved or cost avoided.
 3. Read the estimate as a decision aid, not a forecast. Change one assumption at a time.
 
+## Worked example
+
+Example, illustrative only: a support summary feature handles 10,000 cases a month. Running cost is ₹40,000 a month. If it saves 2 minutes per case and loaded time costs ₹600 an hour, time saved is about 333 hours, worth about ₹2,00,000. On those assumptions the case clears running cost, but if adoption is only 20 percent, value falls to about ₹40,000 and the case is at break-even. Change adoption first, that is the assumption to test.
+
 ## Status
 
 Free basic calculator. The full model is listed at ₹499, enquiry only while payments are paused, with no payment link in the app. Enquire via [productbyronee.me](https://productbyronee.me).
