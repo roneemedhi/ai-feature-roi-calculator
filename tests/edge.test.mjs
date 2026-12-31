@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { compute, clampInput, clampExplain, fmtPayback, fmtPct, fmtRatio } from "../assets/logic.js";
-import { STATIONS, nextIndex, projectPoint, shortestTurn, targetYaw } from "../assets/walkthrough.js";
 
 const base = {
   feature: "Demo", currency: "INR", users: 2000, adoption: 25, hours: 1,
@@ -71,12 +70,3 @@ test("default demo case still computes the known result", () => {
   assert.ok(Math.abs(r.payback - 600000 / 210000) < 1e-9);
 });
 
-test("walkthrough station maths wraps and projects inside the stage", () => {
-  assert.equal(STATIONS.length, 6);
-  assert.equal(nextIndex(5, 1, 6), 0);
-  assert.equal(nextIndex(0, -1, 6), 5);
-  assert.equal(shortestTurn(350, 10), 20);
-  assert.equal(targetYaw(null), 0);
-  const p = projectPoint({ x: 1, y: 0.08, z: 0 }, { yaw: -18, pitch: 52, zoom: 1 }, { w: 390, h: 340 });
-  assert.ok(Number.isFinite(p.x) && Number.isFinite(p.y));
-});

@@ -16,7 +16,7 @@ test("no inline scripts, handlers or style blocks", () => {
   assert.doesNotMatch(html, /\son(?:click|input|change|submit|load)=/i);
   assert.doesNotMatch(html, /<style[\s>]/i);
   assert.doesNotMatch(html, /\sstyle=/i);
-  for (const f of ["assets/theme.js", "assets/app.js", "assets/logic.js", "assets/walkthrough.js", "assets/styles.css"]) {
+  for (const f of ["assets/theme.js", "assets/app.js", "assets/logic.js", "assets/styles.css"]) {
     assert.ok(existsSync(new URL("../" + f, import.meta.url)), f + " exists");
   }
 });

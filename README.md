@@ -24,7 +24,7 @@ Product managers, founders and finance partners deciding whether an AI feature i
 - Sensitivity thinking, change one assumption at a time and see which one moves the answer.
 - Full model, with sensitivity analysis, 12-month projection and CSV export, enquiry only.
 - Inputs stay in your browser, nothing is uploaded, no sign-up.
-- Light and dark themes that follow your system preference, a value-station orbit walkthrough over the same computed result, and plain-English explanations when an input is clamped to the 0 to 1,000,000 range. The pre-filled numbers are fictional demo assumptions.
+- Light and dark themes that follow your system preference, no 3D walkthrough, because an accuracy-first calculator is clearer as numbers and a chart than as a spatial orbit, and plain-English explanations when an input is clamped to the 0 to 1,000,000 range. The pre-filled numbers are fictional demo assumptions.
 
 ## What to try first
 

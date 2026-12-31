@@ -20,7 +20,7 @@
 <div class="wrap">
 <header>
   <div class="brand">AI Feature <span>ROI Calculator</span></div>
-  <nav class="nav-links" aria-label="Main"><a href="#calculator">Calculator</a><a href="#walkthrough">Value stations</a><a href="#pricing">Pricing</a><a href="#policies">Policies</a>
+  <nav class="nav-links" aria-label="Main"><a href="#calculator">Calculator</a><a href="#pricing">Pricing</a><a href="#policies">Policies</a>
   <button id="themeBtn" type="button" aria-pressed="false" aria-label="Toggle dark or light theme">Dark theme</button></nav>
 </header>
 
@@ -94,58 +94,6 @@
     <p class="note">Month 0 is the one-time build cost. Bars turn positive once the feature has paid for itself. Estimates only — see disclaimer below.</p>
   </div>
 </main>
-
-<section id="walkthrough">
-  <h2>Value stations</h2>
-  <p class="note">A quiet orbit over the same computed result above. The calculator stays in charge, these stations only read it. Drag to orbit, scroll or pinch to zoom, or take the guided tour.</p>
-  <div class="walk-layout">
-    <div class="walk-stage" id="walkStage" tabindex="0" role="group" aria-label="Value station orbit. Use arrow keys to move between stations, plus and minus to zoom, 0 to reset.">
-      <canvas id="walkCanvas" aria-hidden="true"></canvas>
-      <button type="button" class="walk-hotspot" data-station="overview" aria-pressed="true"><span>◎ Overview</span><span class="walk-value">—</span></button>
-      <button type="button" class="walk-hotspot" data-station="adopters" aria-pressed="false"><span>◐ Adopters</span><span class="walk-value">—</span></button>
-      <button type="button" class="walk-hotspot" data-station="benefit" aria-pressed="false"><span>▲ Benefit</span><span class="walk-value">—</span></button>
-      <button type="button" class="walk-hotspot" data-station="cost" aria-pressed="false"><span>● Cost</span><span class="walk-value">—</span></button>
-      <button type="button" class="walk-hotspot" data-station="payback" aria-pressed="false"><span>◆ Payback</span><span class="walk-value">—</span></button>
-      <button type="button" class="walk-hotspot" data-station="roi" aria-pressed="false"><span>★ Year-1 ROI</span><span class="walk-value">—</span></button>
-    </div>
-    <div class="card walk-panel">
-      <h3 id="walkPanelTitle">◎ Overview</h3>
-      <p class="note" id="walkPanelTag">The verdict first</p>
-      <p class="walk-metric" id="walkMetric">—</p>
-      <p id="walkBlurb"></p>
-      <p class="note" id="walkProgress"></p>
-      <div class="walk-progress-track" aria-hidden="true"><div class="walk-progress-fill" id="walkBarFill"></div></div>
-      <div class="walk-minimap" id="walkMinimap" aria-label="Station map">
-        <button type="button" data-map="overview" aria-label="Go to Overview station">◎</button>
-        <button type="button" data-map="adopters" aria-label="Go to Adopters station">◐</button>
-        <button type="button" data-map="benefit" aria-label="Go to Monthly benefit station">▲</button>
-        <button type="button" data-map="cost" aria-label="Go to Running cost station">●</button>
-        <button type="button" data-map="payback" aria-label="Go to Payback station">◆</button>
-        <button type="button" data-map="roi" aria-label="Go to Year-1 ROI station">★</button>
-      </div>
-      <div class="walk-controls">
-        <button type="button" id="walkPrev">Previous station</button>
-        <button type="button" id="walkNext">Next station</button>
-        <button type="button" id="walkTour">Guided tour</button>
-        <button type="button" id="walkZoomIn" aria-label="Zoom in">Zoom +</button>
-        <button type="button" id="walkZoomOut" aria-label="Zoom out">Zoom −</button>
-        <button type="button" id="walkReset">Reset view</button>
-        <button type="button" id="walkCalm" aria-pressed="false">Calm mode</button>
-      </div>
-      <p class="note" id="walkCalmNote"></p>
-      <p class="sr-only" id="walkLive" aria-live="polite"></p>
-    </div>
-  </div>
-  <h3 class="mt-20">The same stations in plain text</h3>
-  <ul class="walk-fallback">
-    <li><b>Overview:</b> <span data-fallback="overview">—</span></li>
-    <li><b>Adopters:</b> <span data-fallback="adopters">—</span></li>
-    <li><b>Monthly benefit:</b> <span data-fallback="benefit">—</span></li>
-    <li><b>Running cost:</b> <span data-fallback="cost">—</span></li>
-    <li><b>Payback:</b> <span data-fallback="payback">—</span></li>
-    <li><b>Year-1 ROI:</b> <span data-fallback="roi">—</span></li>
-  </ul>
-</section>
 
 <section id="full-model">
   <h2>Full model <span class="note">(paid)</span></h2>
@@ -237,6 +185,5 @@
 <section class="payments-paused" data-payments-fail-closed="2026-12-18" aria-label="Payments paused, enquiry only"><h2>Payments paused — enquiry only</h2><p>Do not pay for AI Feature ROI Calculator (₹499) right now. Paid options are enquiry only until fixed payment links are verified. The free mode on this page is unchanged. Existing buyers: your existing entitlement / activation code (where shown on this page) still works as before; do not pay again.</p><p><a href="mailto:ronee@productbyronee.me?subject=Enquiry%3A%20AI%20Feature%20ROI%20Calculator%20%E2%80%94%20%E2%82%B9499&amp;body=Hi%20Ronee%2C%0A%0AI%20would%20like%20to%20enquire%20about%20AI%20Feature%20ROI%20Calculator%20%28%E2%82%B9499%29.%20Please%20share%20next%20steps.%20I%20understand%20this%20is%20enquiry%20only%20right%20now%20and%20I%20should%20not%20pay%20yet.%0A%0AName%3A%0AEmail%3A%0ADetails%3A">Enquire by email: ronee@productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://productbyronee.me" target="_blank" rel="noopener">productbyronee.me</a></p></section>
 
 <script type="module" src="assets/app.js"></script>
-<script type="module" src="assets/walkthrough.js"></script>
 </body>
 </html>
