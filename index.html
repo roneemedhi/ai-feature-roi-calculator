@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -13,84 +13,15 @@
 <meta property="og:url" content="https://roi.productbyronee.me/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0b1020">
-<script>try{var t=localStorage.getItem('roi-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light'}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Feature ROI Calculator","url":"https://roi.productbyronee.me/","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":[{"@type":"Offer","price":"0","priceCurrency":"INR","description":"Free basic ROI and payback estimate"},{"@type":"Offer","price":"499","priceCurrency":"INR","description":"Full model: sensitivity, break-even, projection and CSV export"}]}</script>
-<style>
-:root{--bg:#0b1020;--panel:#131a30;--panel2:#0f1528;--text:#eef1ff;--muted:#a7b0cc;--line:#263154;--accent:#7c6cff;--accent2:#2dd4bf;--good:#34d399;--warn:#fbbf24;--bad:#fb7185;--input:#0b1020;--shadow:0 18px 50px rgba(0,0,0,.35)}
-html[data-theme="light"]{--bg:#f5f7ff;--panel:#fff;--panel2:#eef1ff;--text:#141a33;--muted:#55608a;--line:#d8def5;--accent:#5b4bdb;--accent2:#0d9488;--good:#059669;--warn:#b45309;--bad:#e11d48;--input:#fff;--shadow:0 18px 50px rgba(40,50,120,.12)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(124,108,255,.28),transparent 60%),radial-gradient(700px 420px at -10% 10%,rgba(45,212,191,.16),transparent 60%),var(--bg);color:var(--text);line-height:1.55}
-a{color:var(--accent2)} .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px}
-.brand{font-weight:800;letter-spacing:-.02em}.brand span{color:var(--accent2)}
-button,.btn{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 16px;text-decoration:none;display:inline-block;font-weight:650}
-.btn.primary{background:linear-gradient(135deg,var(--accent),#4f46e5);color:#fff;border:0}
-.btn.teal{background:var(--accent2);color:#04211c;border:0}
-.hero{padding:34px 0 26px;max-width:820px}.eyebrow{color:var(--accent2);font-weight:750;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem}
-h1{font-size:clamp(2.1rem,5.4vw,3.7rem);line-height:1.04;letter-spacing:-.035em;margin:.35em 0}
-h2{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.025em;margin:0 0 10px}h3{margin:0 0 8px}
-.lede{color:var(--muted);font-size:1.13rem;max-width:680px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
-label{display:block;font-weight:650;font-size:.92rem;margin:16px 0 6px}label:first-of-type{margin-top:0}
-.hint{color:var(--muted);font-weight:400;font-size:.83rem;display:block;margin-top:2px}
-input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--text);font:inherit}
-input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.verdict{border-radius:16px;padding:18px;background:var(--panel2);border:1px solid var(--line);margin-bottom:18px}
-.verdict strong{font-size:1.35rem}.verdict p{margin:6px 0 0;color:var(--muted)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
-.stat small{color:var(--muted);display:block}.stat b{font-size:1.28rem;letter-spacing:-.02em}
-.pos{color:var(--good)}.neg{color:var(--bad)}.mid{color:var(--warn)}
-.note{color:var(--muted);font-size:.88rem}
-section{padding:34px 0}.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.price{font-size:2.2rem;font-weight:850;letter-spacing:-.03em}.price small{font-size:.95rem;color:var(--muted);font-weight:600}
-ul{padding-left:20px;color:var(--muted)}li{margin:6px 0}
-.locked{position:relative;overflow:hidden}
-.blur{filter:blur(7px);opacity:.55;pointer-events:none;user-select:none}
-.lockbox{text-align:center;padding:10px 0 4px}
-table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
-.scroll{overflow-x:auto}
-details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0;background:var(--panel)}
-summary{cursor:pointer;font-weight:700}details p{color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:.9rem}
-svg{width:100%;height:auto;display:block}
-.hidden{display:none!important}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.unlock{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:14px}
-@media(max-width:860px){.grid,.cards3{grid-template-columns:1fr}.two,.stats{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.two,.stats{grid-template-columns:1fr}.unlock{grid-template-columns:1fr}.card{padding:18px}}
-@media print{header .row,.hero .row,#pricing,#faq,footer .row{display:none!important}body{background:#fff;color:#111}.card{box-shadow:none}}
-</style>
-<style id="redesign-e">/* Batch E Ledger Aurora — original */
- :root{--re-bg:#070d1f;--re-panel:#101a36;--re-ink:#eef4ff;--re-mut:#a9b8d8;--re-a:#39e6a3;--re-b:#8b7cff;--re-line:#26365f}
- [data-theme="light"]{--re-bg:#eef6f1;--re-panel:#ffffff;--re-ink:#0b1c2c;--re-mut:#4c6070;--re-a:#047857;--re-b:#5b4bdb;--re-line:#c9ddd2}
- body{background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--re-a) 22%,transparent),transparent 60%),linear-gradient(var(--re-line) 1px,transparent 1px),linear-gradient(90deg,var(--re-line) 1px,transparent 1px),var(--re-bg)!important;background-size:auto,44px 44px,44px 44px,auto!important;color:var(--re-ink)!important;font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif}
- h1{font-size:clamp(2.4rem,7vw,4.6rem)!important;line-height:.98!important;letter-spacing:-.045em!important;max-width:11ch}
- h2{letter-spacing:-.03em}.eyebrow{color:var(--re-a)!important;font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.18em}
- .card,.stat{background:color-mix(in srgb,var(--re-panel) 92%,transparent)!important;border:1px solid var(--re-line)!important;border-radius:22px!important;box-shadow:0 18px 50px rgba(0,0,0,.18);transition:transform .25s,border-color .25s}
- .card:hover{transform:translateY(-3px);border-color:var(--re-a)!important}
- .btn{border-radius:999px!important;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px color-mix(in srgb,var(--re-a) 35%,transparent)}
- .btn.primary,.btn.teal{background:linear-gradient(120deg,var(--re-a),var(--re-b))!important;color:#fff!important;border:0!important}
- input,select,textarea{border-radius:12px!important}input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--re-a) 45%,transparent)!important;outline-offset:2px}
- .stat b,.price{font-family:ui-monospace,SFMono-Regular,monospace;color:var(--re-a)}
- 
-.re-art{margin:1.6rem 0;max-width:680px;color:var(--re-ink);animation:reIn .7s ease both}
-.re-art svg{width:100%;height:auto;display:block}
-.re-art figcaption{font-size:.86rem;color:var(--re-mut);margin-top:.45rem;font-style:italic}
-@keyframes reIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media(max-width:640px){.re-art{margin:1.1rem 0}h1{max-width:none}}
-@media(prefers-reduced-motion:reduce){.re-art{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
-html{scroll-behavior:smooth}
-</style>
-<style id="theme-a11y-fix">/* Theme contrast fixes, 30 Dec 2026 */input::placeholder,textarea::placeholder{color:var(--muted,var(--mut,#5b6478));opacity:1}</style>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 <div class="wrap">
 <header>
   <div class="brand">AI Feature <span>ROI Calculator</span></div>
-  <div class="row"><a href="#pricing">Pricing</a><a href="#policies">Policies</a>
-  <button id="themeBtn" type="button" aria-label="Toggle dark or light theme">◐ Theme</button></div>
+  <nav class="nav-links" aria-label="Main"><a href="#calculator">Calculator</a><a href="#walkthrough">Value stations</a><a href="#pricing">Pricing</a><a href="#policies">Policies</a>
+  <button id="themeBtn" type="button" aria-pressed="false" aria-label="Toggle dark or light theme">Dark theme</button></nav>
 </header>
 
 <div class="hero">
@@ -104,6 +35,8 @@ html{scroll-behavior:smooth}
 <main id="calculator" class="grid">
   <form class="card" id="calcForm" aria-label="ROI inputs">
     <h2>Your assumptions</h2>
+    <p class="note">The numbers pre-filled below are fictional demo assumptions, not real client data. Replace them with your own.</p>
+    <p class="clamp-note" id="clampNote" role="status" hidden></p>
     <label for="feature">Feature name</label>
     <input id="feature" type="text" value="AI support copilot" maxlength="80">
     <div class="two">
@@ -114,27 +47,27 @@ html{scroll-behavior:smooth}
     </div>
     <div class="two">
       <div><label for="users">Monthly active users<span class="hint">People who could use it</span></label>
-        <input id="users" type="number" min="0" step="any" value="2000" inputmode="decimal"></div>
+        <input id="users" type="number" min="0" max="1000000" step="any" value="2000" inputmode="decimal"></div>
       <div><label for="adoption">Expected adoption %<span class="hint">Share who actually use it monthly</span></label>
         <input id="adoption" type="number" min="0" max="100" step="any" value="25" inputmode="decimal"></div>
     </div>
     <div class="two">
       <div><label for="hours">Hours saved / adopter / month</label>
-        <input id="hours" type="number" min="0" step="any" value="1" inputmode="decimal"></div>
+        <input id="hours" type="number" min="0" max="1000000" step="any" value="1" inputmode="decimal"></div>
       <div><label for="hourly">Loaded cost per hour<span class="hint">Salary + overheads, in chosen currency</span></label>
-        <input id="hourly" type="number" min="0" step="any" value="600" inputmode="decimal"></div>
+        <input id="hourly" type="number" min="0" max="1000000" step="any" value="600" inputmode="decimal"></div>
     </div>
     <label for="uplift">Extra revenue / adopter / month <span class="hint">Optional — set 0 if this is purely a cost-saving feature. Use margin, not gross revenue, if you can.</span></label>
-    <input id="uplift" type="number" min="0" step="any" value="100" inputmode="decimal">
+    <input id="uplift" type="number" min="0" max="1000000" step="any" value="100" inputmode="decimal">
     <div class="two">
       <div><label for="build">One-time build cost<span class="hint">Engineering, design, QA, launch</span></label>
-        <input id="build" type="number" min="0" step="any" value="600000" inputmode="decimal"></div>
+        <input id="build" type="number" min="0" max="1000000" step="any" value="600000" inputmode="decimal"></div>
       <div><label for="aiCost">Monthly AI + infra cost<span class="hint">Model API, hosting, tools</span></label>
-        <input id="aiCost" type="number" min="0" step="any" value="45000" inputmode="decimal"></div>
+        <input id="aiCost" type="number" min="0" max="1000000" step="any" value="45000" inputmode="decimal"></div>
     </div>
     <div class="two">
       <div><label for="maint">Monthly maintenance cost<span class="hint">Support, tuning, monitoring</span></label>
-        <input id="maint" type="number" min="0" step="any" value="25000" inputmode="decimal"></div>
+        <input id="maint" type="number" min="0" max="1000000" step="any" value="25000" inputmode="decimal"></div>
       <div><label for="confidence">Benefit confidence %<span class="hint">Haircut for optimism. 80% is a sane start.</span></label>
         <input id="confidence" type="number" min="0" max="100" step="any" value="80" inputmode="decimal"></div>
     </div>
@@ -154,11 +87,65 @@ html{scroll-behavior:smooth}
       <div class="stat"><small id="sHorizonLabel">12-month net (after build cost)</small><b id="sHorizonNet">—</b></div>
       <div class="stat"><small>Benefit : cost (Year 1)</small><b id="sRatio">—</b></div>
     </div>
-    <h3 style="margin-top:20px">Cumulative cash flow</h3>
+    <p class="edge-note" id="edgeNote" role="status" hidden></p>
+    <h3 class="mt-20">Cumulative cash flow</h3>
     <div id="chart" role="img" aria-label="Bar chart of cumulative cash flow by month"></div>
+    <p class="note" id="chartSummary"></p>
     <p class="note">Month 0 is the one-time build cost. Bars turn positive once the feature has paid for itself. Estimates only — see disclaimer below.</p>
   </div>
 </main>
+
+<section id="walkthrough">
+  <h2>Value stations</h2>
+  <p class="note">A quiet orbit over the same computed result above. The calculator stays in charge, these stations only read it. Drag to orbit, scroll or pinch to zoom, or take the guided tour.</p>
+  <div class="walk-layout">
+    <div class="walk-stage" id="walkStage" tabindex="0" role="group" aria-label="Value station orbit. Use arrow keys to move between stations, plus and minus to zoom, 0 to reset.">
+      <canvas id="walkCanvas" aria-hidden="true"></canvas>
+      <button type="button" class="walk-hotspot" data-station="overview" aria-pressed="true"><span>◎ Overview</span><span class="walk-value">—</span></button>
+      <button type="button" class="walk-hotspot" data-station="adopters" aria-pressed="false"><span>◐ Adopters</span><span class="walk-value">—</span></button>
+      <button type="button" class="walk-hotspot" data-station="benefit" aria-pressed="false"><span>▲ Benefit</span><span class="walk-value">—</span></button>
+      <button type="button" class="walk-hotspot" data-station="cost" aria-pressed="false"><span>● Cost</span><span class="walk-value">—</span></button>
+      <button type="button" class="walk-hotspot" data-station="payback" aria-pressed="false"><span>◆ Payback</span><span class="walk-value">—</span></button>
+      <button type="button" class="walk-hotspot" data-station="roi" aria-pressed="false"><span>★ Year-1 ROI</span><span class="walk-value">—</span></button>
+    </div>
+    <div class="card walk-panel">
+      <h3 id="walkPanelTitle">◎ Overview</h3>
+      <p class="note" id="walkPanelTag">The verdict first</p>
+      <p class="walk-metric" id="walkMetric">—</p>
+      <p id="walkBlurb"></p>
+      <p class="note" id="walkProgress"></p>
+      <div class="walk-progress-track" aria-hidden="true"><div class="walk-progress-fill" id="walkBarFill"></div></div>
+      <div class="walk-minimap" id="walkMinimap" aria-label="Station map">
+        <button type="button" data-map="overview" aria-label="Go to Overview station">◎</button>
+        <button type="button" data-map="adopters" aria-label="Go to Adopters station">◐</button>
+        <button type="button" data-map="benefit" aria-label="Go to Monthly benefit station">▲</button>
+        <button type="button" data-map="cost" aria-label="Go to Running cost station">●</button>
+        <button type="button" data-map="payback" aria-label="Go to Payback station">◆</button>
+        <button type="button" data-map="roi" aria-label="Go to Year-1 ROI station">★</button>
+      </div>
+      <div class="walk-controls">
+        <button type="button" id="walkPrev">Previous station</button>
+        <button type="button" id="walkNext">Next station</button>
+        <button type="button" id="walkTour">Guided tour</button>
+        <button type="button" id="walkZoomIn" aria-label="Zoom in">Zoom +</button>
+        <button type="button" id="walkZoomOut" aria-label="Zoom out">Zoom −</button>
+        <button type="button" id="walkReset">Reset view</button>
+        <button type="button" id="walkCalm" aria-pressed="false">Calm mode</button>
+      </div>
+      <p class="note" id="walkCalmNote"></p>
+      <p class="sr-only" id="walkLive" aria-live="polite"></p>
+    </div>
+  </div>
+  <h3 class="mt-20">The same stations in plain text</h3>
+  <ul class="walk-fallback">
+    <li><b>Overview:</b> <span data-fallback="overview">—</span></li>
+    <li><b>Adopters:</b> <span data-fallback="adopters">—</span></li>
+    <li><b>Monthly benefit:</b> <span data-fallback="benefit">—</span></li>
+    <li><b>Running cost:</b> <span data-fallback="cost">—</span></li>
+    <li><b>Payback:</b> <span data-fallback="payback">—</span></li>
+    <li><b>Year-1 ROI:</b> <span data-fallback="roi">—</span></li>
+  </ul>
+</section>
 
 <section id="full-model">
   <h2>Full model <span class="note">(paid)</span></h2>
@@ -186,21 +173,21 @@ html{scroll-behavior:smooth}
       </div>
     </div>
     <div id="unlocked" class="hidden">
-      <div class="row" style="justify-content:space-between"><h3>✅ Full model unlocked</h3>
+      <div class="row row-between"><h3>✅ Full model unlocked</h3>
         <div class="row"><button id="csvBtn" type="button">⬇ Export CSV</button>
         <button id="copyBtn" type="button">Copy board summary</button>
         <button id="printBtn" type="button">Print / PDF</button></div></div>
       <p class="note" id="copyMsg" role="status"></p>
-      <h3 style="margin-top:18px">Break-even</h3>
+      <h3 class="mt-18">Break-even</h3>
       <div class="stats">
         <div class="stat"><small>Break-even adopters / month</small><b id="beAdopters">—</b></div>
         <div class="stat"><small>Break-even adoption</small><b id="beAdoption">—</b></div>
         <div class="stat"><small>Value per adopter / month</small><b id="beValue">—</b></div>
         <div class="stat"><small>Max build cost for 12-mo payback</small><b id="beBuild">—</b></div>
       </div>
-      <h3 style="margin-top:22px">Sensitivity analysis</h3>
+      <h3 class="mt-22">Sensitivity analysis</h3>
       <div class="scroll"><table id="sensTable"><thead><tr><th>Scenario</th><th>Adopters</th><th>Monthly net</th><th>Payback</th><th>Year-1 ROI</th></tr></thead><tbody></tbody></table></div>
-      <h3 style="margin-top:22px">12-month projection</h3>
+      <h3 class="mt-22">12-month projection</h3>
       <div class="scroll"><table id="projTable"><thead><tr><th>Month</th><th>Benefit</th><th>Running cost</th><th>Net</th><th>Cumulative</th></tr></thead><tbody></tbody></table></div>
       <p class="note">Projection assumes flat adoption and costs from month 1. Ramp adoption in your own model if launch is phased.</p>
     </div>
@@ -246,162 +233,10 @@ html{scroll-behavior:smooth}
 </footer>
 </div>
 
-<script>
-"use strict";
-const $=id=>document.getElementById(id);
-const UNLOCK_HASH="77978c182979d18c4e7622ec2d92a6bd08af81190bc29b799d604260aa07c3c4";
-let unlocked=false;try{unlocked=localStorage.getItem("roi-unlocked")==="1"}catch(e){}
-
-function num(id){const v=parseFloat($(id).value);return Number.isFinite(v)?Math.max(0,v):0}
-function inputs(){return{feature:$("feature").value.trim()||"AI feature",currency:$("currency").value,
- users:num("users"),adoption:Math.min(100,num("adoption")),hours:num("hours"),hourly:num("hourly"),
- uplift:num("uplift"),build:num("build"),aiCost:num("aiCost"),maint:num("maint"),
- confidence:Math.min(100,num("confidence")),horizon:parseInt($("horizon").value,10)||12}}
-
-function compute(i){
- const adopters=i.users*i.adoption/100;
- const valuePerAdopter=(i.hours*i.hourly+i.uplift)*i.confidence/100;
- const benefit=adopters*valuePerAdopter;
- const runCost=i.aiCost+i.maint;
- const net=benefit-runCost;
- const payback=net>0?(i.build===0?0:i.build/net):Infinity;
- const year1Cost=i.build+12*runCost, year1Benefit=12*benefit;
- const roi=year1Cost>0?(year1Benefit-year1Cost)/year1Cost:(year1Benefit>0?Infinity:0);
- const ratio=year1Cost>0?year1Benefit/year1Cost:(year1Benefit>0?Infinity:0);
- const horizonNet=i.horizon*net-i.build;
- const beAdopters=valuePerAdopter>0?runCost/valuePerAdopter:Infinity;
- const beAdoption=i.users>0?beAdopters/i.users*100:Infinity;
- const maxBuild12=Math.max(0,12*net);
- const cumulative=[];for(let m=0;m<=i.horizon;m++)cumulative.push(m*net-i.build);
- return{adopters,valuePerAdopter,benefit,runCost,net,payback,roi,ratio,horizonNet,beAdopters,beAdoption,maxBuild12,cumulative};
-}
-function fmt(v,cur){if(!Number.isFinite(v))return"—";
- try{return new Intl.NumberFormat(cur==="INR"?"en-IN":"en-US",{style:"currency",currency:cur,maximumFractionDigits:0}).format(v)}
- catch(e){return Math.round(v).toLocaleString()}}
-function fmtNum(v){return Number.isFinite(v)?Math.round(v).toLocaleString("en-IN"):"—"}
-function fmtPayback(p){if(!Number.isFinite(p))return"Never (net ≤ 0)";if(p===0)return"Immediate";
- if(p<1)return"≈ "+Math.max(1,Math.round(p*30))+" days";return p.toFixed(1)+" months"}
-function fmtPct(v){return Number.isFinite(v)?(v*100).toFixed(0)+"%":"—"}
-function cls(el,v){el.className=v>0?"pos":(v<0?"neg":"mid")}
-
-function chart(cum,cur){
- const w=520,h=190,pad=8,n=cum.length,bw=(w-pad*2)/n;
- const max=Math.max(...cum,0),min=Math.min(...cum,0),range=(max-min)||1;
- const y=v=>10+(max-v)/range*(h-34), zeroY=y(0);
- let bars="";
- cum.forEach((v,m)=>{const bh=Math.max(2,Math.abs(y(v)-zeroY));
-  bars+='<rect x="'+(pad+m*bw+2)+'" y="'+Math.min(y(v),zeroY)+'" width="'+(bw-4)+'" height="'+bh+'" rx="3" fill="'+(v>=0?"var(--good)":"var(--bad)")+'"><title>Month '+m+": "+fmt(v,cur)+"</title></rect>"});
- $("chart").innerHTML='<svg viewBox="0 0 '+w+" "+h+'" aria-hidden="true"><line x1="'+pad+'" x2="'+(w-pad)+'" y1="'+zeroY+'" y2="'+zeroY+'" stroke="var(--muted)" stroke-dasharray="4 4"/>'+bars+
- '<text x="'+pad+'" y="'+(h-4)+'" fill="var(--muted)" font-size="11">Month 0</text><text x="'+(w-pad-52)+'" y="'+(h-4)+'" fill="var(--muted)" font-size="11">Month '+(n-1)+"</text></svg>";
-}
-
-function render(){
- const i=inputs(),r=compute(i),cur=i.currency;
- $("sAdopters").textContent=fmtNum(r.adopters);
- $("sBenefit").textContent=fmt(r.benefit,cur);
- $("sRunCost").textContent=fmt(r.runCost,cur);
- $("sNet").textContent=fmt(r.net,cur);cls($("sNet"),r.net);
- $("sPayback").textContent=fmtPayback(r.payback);cls($("sPayback"),Number.isFinite(r.payback)&&r.payback<=12?1:-1);
- $("sRoi").textContent=fmtPct(r.roi);cls($("sRoi"),r.roi);
- $("sHorizonLabel").textContent=i.horizon+"-month net (after build cost)";
- $("sHorizonNet").textContent=fmt(r.horizonNet,cur);cls($("sHorizonNet"),r.horizonNet);
- $("sRatio").textContent=Number.isFinite(r.ratio)?r.ratio.toFixed(2)+"×":"—";
- let t,x;
- if(r.net<=0){t="🛑 Reconsider — it loses money monthly";x=i.feature+" does not cover its running costs on these assumptions. Cut scope, raise adoption/value, or don't build it."}
- else if(r.payback<=6&&r.roi>=0.5){t="✅ Build — strong case";x=i.feature+" pays back in "+fmtPayback(r.payback)+" with Year-1 ROI of "+fmtPct(r.roi)+". Still pilot to validate adoption before full rollout."}
- else if(r.payback<=12){t="🧪 Pilot first — plausible case";x="Payback in "+fmtPayback(r.payback)+". Run a small pilot to prove adoption and time saved, then re-run this with real numbers."}
- else{t="⚠️ Weak case — payback beyond a year";x="Payback takes "+fmtPayback(r.payback)+". Reduce build cost, phase the scope, or find a higher-value use case first."}
- $("verdictTitle").textContent=t;$("verdictText").textContent=x;
- chart(r.cumulative,cur);
- if(unlocked)renderFull(i,r);
- return{i,r};
-}
-function renderFull(i,r){
- const cur=i.currency;
- $("beAdopters").textContent=fmtNum(r.beAdopters);
- $("beAdoption").textContent=Number.isFinite(r.beAdoption)?r.beAdoption.toFixed(1)+"%":"—";
- $("beValue").textContent=fmt(r.valuePerAdopter,cur);
- $("beBuild").textContent=fmt(r.maxBuild12,cur);
- const scenarios=[["Adoption −50%",{adoption:i.adoption*0.5}],["Adoption −25%",{adoption:i.adoption*0.75}],
-  ["Base case",{}],["Adoption +25%",{adoption:Math.min(100,i.adoption*1.25)}],
-  ["Adoption +50%",{adoption:Math.min(100,i.adoption*1.5)}],
-  ["Running costs +50%",{aiCost:i.aiCost*1.5,maint:i.maint*1.5}],
-  ["Build cost +50%",{build:i.build*1.5}],["Confidence 50%",{confidence:50}]];
- $("sensTable").querySelector("tbody").innerHTML=scenarios.map(([name,over])=>{
-  const s=compute({...i,...over});
-  return "<tr><td>"+name+"</td><td>"+fmtNum(s.adopters)+"</td><td>"+fmt(s.net,cur)+"</td><td>"+fmtPayback(s.payback)+"</td><td>"+fmtPct(s.roi)+"</td></tr>"}).join("");
- let cum=-i.build,rows="<tr><td>0 (build)</td><td>—</td><td>—</td><td>"+fmt(-i.build,cur)+"</td><td>"+fmt(cum,cur)+"</td></tr>";
- for(let m=1;m<=12;m++){cum+=r.net;rows+="<tr><td>"+m+"</td><td>"+fmt(r.benefit,cur)+"</td><td>"+fmt(r.runCost,cur)+"</td><td>"+fmt(r.net,cur)+"</td><td>"+fmt(cum,cur)+"</td></tr>"}
- $("projTable").querySelector("tbody").innerHTML=rows;
-}
-function showUnlocked(){$("lockedPreview").classList.add("hidden");$("unlocked").classList.remove("hidden");render()}
-async function sha256(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
- return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-$("unlockForm").addEventListener("submit",async e=>{e.preventDefault();
- const code=$("unlockCode").value.trim().toUpperCase();
- if(!code){$("unlockMsg").textContent="Enter your activation code.";return}
- try{if(await sha256(code)===UNLOCK_HASH){unlocked=true;try{localStorage.setItem("roi-unlocked","1")}catch(err){}
-   showUnlocked()}else $("unlockMsg").textContent="That code doesn't match. Check it, or contact us if you are an existing buyer of the ₹499 package."}
- catch(err){$("unlockMsg").textContent="Unlock needs a secure (https) page. Please open roi.productbyronee.me."}});
-$("csvBtn").addEventListener("click",()=>{if(!unlocked)return;const{i,r}=render();
- const rows=[["AI Feature ROI Calculator — full model"],["Feature",i.feature],["Currency",i.currency],
- ["Monthly active users",i.users],["Adoption %",i.adoption],["Adopters",Math.round(r.adopters)],
- ["Hours saved/adopter/month",i.hours],["Loaded hourly cost",i.hourly],["Revenue uplift/adopter/month",i.uplift],
- ["Confidence %",i.confidence],["Build cost",i.build],["Monthly AI/infra",i.aiCost],["Monthly maintenance",i.maint],
- ["Monthly benefit",Math.round(r.benefit)],["Monthly net",Math.round(r.net)],
- ["Payback months",Number.isFinite(r.payback)?r.payback.toFixed(2):"never"],["Year-1 ROI %",Number.isFinite(r.roi)?(r.roi*100).toFixed(1):""],
- ["Break-even adopters",Number.isFinite(r.beAdopters)?Math.round(r.beAdopters):""],
- ["Break-even adoption %",Number.isFinite(r.beAdoption)?r.beAdoption.toFixed(1):""],[],
- ["Month","Benefit","Running cost","Net","Cumulative"],[0,0,0,-i.build,-i.build]];
- let cum=-i.build;for(let m=1;m<=12;m++){cum+=r.net;rows.push([m,Math.round(r.benefit),r.runCost,Math.round(r.net),Math.round(cum)])}
- rows.push([],["Estimates only — not financial advice."]);
- const csv=rows.map(row=>row.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
- a.download="ai-feature-roi-model.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
-$("copyBtn").addEventListener("click",async()=>{if(!unlocked)return;const{i,r}=render(),cur=i.currency;
- const s=i.feature+": "+fmtNum(r.adopters)+" adopters/mo, benefit "+fmt(r.benefit,cur)+"/mo, net "+fmt(r.net,cur)+
- "/mo, payback "+fmtPayback(r.payback)+", Year-1 ROI "+fmtPct(r.roi)+", break-even adoption "+
- (Number.isFinite(r.beAdoption)?r.beAdoption.toFixed(1)+"%":"—")+". (Estimate from roi.productbyronee.me — validate with a pilot.)";
- try{await navigator.clipboard.writeText(s);$("copyMsg").textContent="Board summary copied."}
- catch(e){$("copyMsg").textContent=s}});
-$("printBtn").addEventListener("click",()=>window.print());
-$("themeBtn").addEventListener("click",()=>{const h=document.documentElement;
- h.dataset.theme=h.dataset.theme==="dark"?"light":"dark";
- try{localStorage.setItem("roi-theme",h.dataset.theme)}catch(e){}});
-$("calcForm").addEventListener("input",render);
-$("calcForm").addEventListener("submit",e=>e.preventDefault());
-if(unlocked)showUnlocked();else render();
-window.__roiCalc={compute,inputs,fmtPayback};
-</script>
 <script src="https://auth.productbyronee.me/admin-check.js"></script>
-<section data-payments-fail-closed="2026-12-18" aria-label="Payments paused, enquiry only" style="max-width:880px;margin:28px auto;padding:20px;border:2px solid currentColor;border-radius:16px;line-height:1.55"><h2 style="margin:0 0 8px">Payments paused — enquiry only</h2><p style="margin:0 0 10px">Do not pay for AI Feature ROI Calculator (₹499) right now. Paid options are enquiry only until fixed payment links are verified. The free mode on this page is unchanged. Existing buyers: your existing entitlement / activation code (where shown on this page) still works as before; do not pay again.</p><p style="margin:0"><a href="mailto:ronee@productbyronee.me?subject=Enquiry%3A%20AI%20Feature%20ROI%20Calculator%20%E2%80%94%20%E2%82%B9499&amp;body=Hi%20Ronee%2C%0A%0AI%20would%20like%20to%20enquire%20about%20AI%20Feature%20ROI%20Calculator%20%28%E2%82%B9499%29.%20Please%20share%20next%20steps.%20I%20understand%20this%20is%20enquiry%20only%20right%20now%20and%20I%20should%20not%20pay%20yet.%0A%0AName%3A%0AEmail%3A%0ADetails%3A">Enquire by email: ronee@productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://productbyronee.me" target="_blank" rel="noopener">productbyronee.me</a></p></section>
+<section class="payments-paused" data-payments-fail-closed="2026-12-18" aria-label="Payments paused, enquiry only"><h2>Payments paused — enquiry only</h2><p>Do not pay for AI Feature ROI Calculator (₹499) right now. Paid options are enquiry only until fixed payment links are verified. The free mode on this page is unchanged. Existing buyers: your existing entitlement / activation code (where shown on this page) still works as before; do not pay again.</p><p><a href="mailto:ronee@productbyronee.me?subject=Enquiry%3A%20AI%20Feature%20ROI%20Calculator%20%E2%80%94%20%E2%82%B9499&amp;body=Hi%20Ronee%2C%0A%0AI%20would%20like%20to%20enquire%20about%20AI%20Feature%20ROI%20Calculator%20%28%E2%82%B9499%29.%20Please%20share%20next%20steps.%20I%20understand%20this%20is%20enquiry%20only%20right%20now%20and%20I%20should%20not%20pay%20yet.%0A%0AName%3A%0AEmail%3A%0ADetails%3A">Enquire by email: ronee@productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://productbyronee.me" target="_blank" rel="noopener">productbyronee.me</a></p></section>
 
-<script>
-/* Theme toggle accessibility: expose pressed state (pressed = dark theme active). */
-(function(){
-  var btn=null,tries=0;
-  var timer=setInterval(function(){
-    btn=document.querySelector('#themeBtn,#themeToggle,#theme,.themeBtn,.rail-theme,[aria-label*="theme" i]');
-    if(btn||++tries>40){clearInterval(timer);if(btn)init();}
-  },250);
-  function init(){
-  function isDark(){
-    var h=document.documentElement;
-    if(h.getAttribute('data-theme'))return h.getAttribute('data-theme')==='dark';
-    if(document.body.classList.contains('dark'))return true;
-    if(document.body.classList.contains('light'))return false;
-    var m=getComputedStyle(document.body).backgroundColor.match(/\d+/g);
-    if(!m)return false;
-    var lum=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255;
-    return lum<0.35;
-  }
-  function sync(){var b=document.querySelector('#themeBtn,#themeToggle,#theme,.themeBtn,.rail-theme,[aria-label*="theme" i]')||btn;if(b)b.setAttribute('aria-pressed',isDark()?'true':'false');}
-  sync();
-  btn.addEventListener('click',function(){setTimeout(sync,60);});
-  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
-  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class','data-theme']});
-  }
-})();
-</script>
+<script type="module" src="assets/app.js"></script>
+<script type="module" src="assets/walkthrough.js"></script>
 </body>
 </html>

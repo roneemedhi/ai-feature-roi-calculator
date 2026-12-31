@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+
+// Regression: the live factory CSP is script-src 'self'
+// https://auth.productbyronee.me with no 'unsafe-inline'. The old page
+// kept its theme bootstrap, calculator and toggle sync inline, so live
+// they were silently blocked and the page was stuck in dark theme.
+const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+
+test("no inline scripts, handlers or style blocks", () => {
+  for (const m of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
+    assert.match(m[1], /\bsrc=/, "script tag must load an external file");
+    assert.equal(m[2].trim(), "", "inline script body would be blocked by CSP");
+  }
+  assert.doesNotMatch(html, /\son(?:click|input|change|submit|load)=/i);
+  assert.doesNotMatch(html, /<style[\s>]/i);
+  assert.doesNotMatch(html, /\sstyle=/i);
+  for (const f of ["assets/theme.js", "assets/app.js", "assets/logic.js", "assets/walkthrough.js", "assets/styles.css"]) {
+    assert.ok(existsSync(new URL("../" + f, import.meta.url)), f + " exists");
+  }
+});
+
+test("theme bootstrap is external, synchronous and before the stylesheet", () => {
+  const themeAt = html.indexOf('<script src="assets/theme.js"></script>');
+  const cssAt = html.indexOf('rel="stylesheet"');
+  assert.ok(themeAt !== -1 && cssAt !== -1 && themeAt < cssAt, "theme set before first paint, no flash");
+  assert.match(html, /id="themeBtn"[^>]*aria-pressed=/, "toggle exposes pressed state");
+});
+
+test("footer and enquiry-only payments text are preserved", () => {
+  assert.match(html, /AI Feature ROI Calculator · roi\.productbyronee\.me · Built by Ronee Medhi/);
+  assert.match(html, /Payments paused — enquiry only/);
+  assert.match(html, /Do not pay yet/);
+  assert.doesNotMatch(html.toLowerCase(), /razorpay|stripe|checkout/);
+});
