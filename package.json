@@ -1,0 +1,1 @@
+{"description":"Estimate AI feature cost, payback and ROI before you build. Free calculator, full model ₹499 enquiry only.","license":"MIT","name":"ai-feature-roi-calculator","private":false,"scripts":{"start":"python3 -m http.server 8000","test":"node --test tests/*.test.mjs"},"type":"module","version":"1.1.0"}
